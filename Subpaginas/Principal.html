@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/Principal.css">
+    <title>Principal</title>
+</head>
+
+<body>
+    <header><a href=""><img src="/Imagens/Logo.png" alt="Logo_Principal"></a>
+        <nav><a href="">
+                <h5>Inicío</h5>
+            </a>
+            <a href="">
+                <h5>Séries</h5>
+            </a>
+            <a href="">
+                <h5>Filmes</h5>
+            </a>
+            <a href="">
+                <h5>Bombando</h5>
+            </a>
+            <a href="">
+                <h5>Minha Lista</h5>
+            </a>
+            <a href="">
+                <h5>Navegar por Idiomas</h5>
+            </a>
+        </nav>
+        <div class="Icones">
+            <a href="#" class="search-icon"><img src="../Imagens/lupa.png" alt="Buscar"></a>
+            <input type="text" class="search-input" placeholder="Títulos, Gente e Gêneros">
+            <a href="#" class="notification-icon">
+                <img src="../Imagens/notificacao.png" alt="Notificações">
+                <div class="notification-popup"></div> <!-- Contêiner para notificações -->
+            </a>
+            <div class="profile-container">
+                <a href="#" class="profile-icon-link">
+                    <img id="profile-icon" class="profile-icon" src="" alt="Perfil">
+                    <span id="profile-name"></span>
+                    <span class="triangle"></span>
+                </a>
+                <div class="profile-menu">
+                    <ul>
+                        <li><img src="../Imagens/lapis.png" alt="Icone lapis"> <a href="">Gerenciar Perfis</a></li>
+                        <li><img src="../Imagens/troca.png" alt="Icone troca"> <a href="">Transferir Perfil</a></li>
+                        <li><img src="../Imagens/perfil.png" alt="Icone perfil"> <a href="">Conta</a></li>
+                        <li><img src="../Imagens/duvida.png" alt="Icone duvida"> <a href="">Central de Ajuda</a></li>
+                    </ul>
+                    <div class="separator"></div>
+                    <p class="logout"><a href="/index.html">Sair da Netfake</a></p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="Iframe_video_Textos">
+            <video id="video" src="../Videos/videoplayback.mp4" autoplay muted></video>
+            <div class="content">
+                <div class="left-content">
+                    <h3>Feios</h3>
+                    <p> Em uma sociedade distópica que preza pela
+                        perfeição. Ao completarem os seus 16 anos, os jovens são submetidos
+                        a uma cirurgia plástica, até que Tally (Joey King)
+                        vai contra o sistema opressor se juntando aos chamados Uglies.</p>
+                    <button class="btn-play">
+    <img src="../Imagens/play.png" alt="Play">
+    Assistir
+</button>
+<button class="btn-info">
+    <img src="../Imagens/info.png" alt="Exclamação">
+    Mais Informações
+</button>
+                </div>
+                <div class="right-content">
+                    <a href="#" id="volume-replay-btn">
+                        <img id="volume-replay-img" src="../Imagens/mute.png" alt="Volume ou Replay">
+                    </a>
+                    <img src="../Imagens/NR16 (AUTO).png" alt="Faixa Etária">
+                </div>
+            </div>
+        </section>
+        <section id="novidades-netflix">
+            <h2>Novidades Netfake</h2>
+            <div class="slide-show-container">
+
+                <button class="slide-arrow left">
+                       <span class="arrow-symbol">&#8249;</span>
+                </button>
+                <div class="slide-show-wrapper">
+                    <div class="slide-show" id="slideShowContainer">
+                    <!-- Cards serão gerados dinamicamente -->
+                </div>
+                </div>
+                <button class="slide-arrow right">
+                       <span class="arrow-symbol">&#8250;</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="Top_ten">
+            <h2>Brasil: Top 10 em Filmes Hoje</h2>
+            <div class="Slide-Top">
+                <button class="Slide-Seta Esquerda hidden" onclick="scrollCardsEsquerda()">&#8249;</button>
+                <div class="Slide-Top-ten" id="SlideTop">
+                    <!-- Cards serão gerados dinamicamente -->
+                </div>
+                <button class="Slide-Seta Direita hidden" onclick="scrollCardsDireita()">&#8250;</button>
+            </div>
+        </section>
+        <footer>
+            <div class="social-icons">
+                <a href=""><img src="../Imagens/Face.png" alt="Face"></a>
+                <a href=""><img src="../Imagens/Insta.png" alt="Insta"></a>
+                <a href=""><img src="../Imagens/Twitter.png" alt="Twitter"></a>
+                <a href=""><img src="../Imagens/youtube.png" alt="Youtube"></a>
+            </div>
+            <div class="Lista">
+                <ul>
+                    <li><a href="">AudioDescrição</a></li>
+                    <li><a href="">Relações com Investidores</a></li>
+                    <li><a href="">Avisos Legais</a></li>
+                </ul>
+            </div>
+            <div class="Lista">
+                <ul>
+                    <li><a href="">Centra de Ajuda</a></li>
+                    <li><a href="">Carreiras</a></li>
+                    <li><a href="">Preferência por Cookies</a></li>
+                </ul>
+            </div>
+            <div class="Lista">
+                <ul>
+                    <li><a href="">Cartão Pré-Pago</a></li>
+                    <li><a href="">Termos de Uso</a></li>
+                    <li><a href="">Informações Corporativas</a></li>
+                </ul>
+            </div>
+            <div class="Lista">
+                <ul>
+                    <li><a href="">Impresa</a></li>
+                    <li><a href="">Privacidade</a></li>
+                    <li><a href="">Entre em Contato</a></li>
+                </ul>
+            </div>
+            <div class="Finalizar"><button>Código do serviço</button>
+                <p>1997-2024 Netfake, Inc.</p>
+            </div>
+        </footer>
+    </main>
+    <script src="../JavaScript/Principal_Slides.js"></script>
+    <script src="../JavaScript/Principal_Header.js"></script>
+    <script src="../JavaScript/Perfil_Show.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1017 @@
+@font-face {
+    font-family: 'Sora-Bold';
+    src: url(../Fontes/Sora-Bold.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Light';
+    src: url(../Fontes/Sora-Light.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Medium';
+    src: url(../Fontes/Sora-Medium.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Regular';
+    src: url(../Fontes/Sora-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-SemiBold';
+    src: url(../Fontes/Sora-SemiBold.ttf);
+}
+
+:root {
+    --cor-pag: #000000;
+    --cor-border: #232323;
+    --cor-botão: #E50914;
+    --cor-botão-hover: #C11119;
+    --cor-duvidas: #2D2D2D;
+    --cor-duvidas-hover: #414141;
+    --font-h1: 'Sora-Bold';
+    --font-p: 'Sora-Regular';
+    --font-h3: 'Sora-SemiBold';
+    --font-a: 'Sora-Light';
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    scroll-behavior: smooth;
+    background-color: var(--cor-pag);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    /* Alinha itens verticalmente */
+    padding: 30px 170px;
+    /* Ajuste o padding conforme necessário */
+    position: relative; /* Para garantir que o overlay de transparência funcione */
+    margin: 0;
+}
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../Imagens/catalogo.webp'); /* Substitua 'sua-imagem.jpg' pelo caminho da sua imagem */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0; /* Ajuste a opacidade da imagem de fundo */
+    z-index: -1; /* Coloca o pseudo-elemento atrás do conteúdo */
+}
+
+
+.Naveg {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    /* Ajuste a largura máxima conforme necessário */
+    margin: 0 auto;
+    /* Centraliza o conteúdo */
+    align-items: center;
+}
+
+.logo {
+    margin-right: auto;
+    /* Empurra os itens seguintes para a direita */
+}
+
+.spacer {
+    flex-grow: 1;
+    /* Cria um espaço flexível entre a logo e os itens à direita */
+}
+
+.Naveg select,
+button {
+    margin-left: 30px;
+    /* Espaço entre o select e o botão */
+}
+
+.Naveg select {
+    font-family: var(--font-p);
+    font-size: 1em;
+    width: 140px;
+    height: 30px;
+    text-align: center;
+    border-radius: 5px;
+    color: black;
+}
+
+.Naveg button {
+    font-family: var(--font-h3);
+    font-size: 0.8em;
+    font-weight: bolder;
+    width: 70px;
+    height: 35px;
+    padding: 5px;
+    color: white;
+    background-color: var(--cor-botão);
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.Naveg button:hover {
+    background-color: var(--cor-botão-hover);
+}
+
+
+
+#Principal {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os itens verticalmente */
+    align-items: center;
+    /* Centraliza horizontalmente */
+    justify-content: center;
+    /* Centraliza verticalmente */
+    text-align: center;
+    /* Alinha o texto no centro */
+    min-height: 100vh;
+    /* Garante que a seção ocupe a altura mínima da tela */
+    padding: 20px;
+    /* Ajuste o padding conforme necessário */
+}
+
+#Principal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/Imagens/catalogo.webp'); /* A mesma imagem para a seção */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: scroll; /* Para que a imagem role com o conteúdo */
+    opacity: 0.3; /* Ajuste a opacidade da imagem de fundo */
+    z-index: -1; /* Coloca o pseudo-elemento atrás do conteúdo */
+}
+.Textos_Principais {
+    margin-bottom: 20px;
+    /* Espaço entre o texto e a seção de input/button */
+}
+
+.Textos_Principais h1 {
+    font-family: var(--font-h1);
+    font-size: 2.2em;
+    padding-bottom: 20px;
+    color: white;
+}
+
+.Textos_Principais h3 {
+    font-family: var(--font-h3);
+    font-size: 1.2em;
+    padding-bottom: 20px;
+    color: white;
+}
+
+.Textos_Principais h3:hover {
+    text-decoration: underline;
+}
+
+.Textos_Principais p {
+    font-family: var(--font-p);
+    font-size: 1.05em;
+    color: white;
+}
+
+.Facilitador {
+    display: flex;
+    /* Alinha o input e o botão horizontalmente */
+    align-items: center;
+    /* Alinha o input e o botão verticalmente */
+}
+
+.Facilitador input {
+    color: white;
+    font-family: var(--font-p);
+    padding: 15px;
+    /* Ajuste o padding conforme necessário */
+    border: 1px solid #ccc;
+    /* Borda do input */
+    border-radius: 4px;
+    /* Borda arredondada do input */
+    width: 300px;
+    background-color: #393740;
+}
+
+.Facilitador button {
+    font-family: var(--font-h3);
+    font-weight: bolder;
+    padding: 15px 60px;
+    /* Ajuste o padding do botão conforme necessário */
+    border: none;
+    /* Remove a borda padrão do botão */
+    border-radius: 4px;
+    /* Borda arredondada do botão */
+    background-color: var(--cor-botão);
+    /* Cor de fundo do botão */
+    color: white;
+    /* Cor do texto do botão */
+    cursor: pointer;
+    /* Cursor de ponteiro ao passar sobre o botão */
+    font-size: 16px;
+    /* Tamanho da fonte do botão */
+}
+
+.Facilitador button:hover {
+    background-color: var(--cor-botão-hover);
+    /* Cor de fundo do botão ao passar o mouse */
+}
+
+
+#Promo {
+    display: flex;
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Alinha o conteúdo verticalmente */
+    padding: -10px -20px;
+    /* Ajuste o padding conforme necessário */
+    background: linear-gradient(91deg, #261733, #151a3f);
+    /* Efeito de background */
+    border-radius: 15px;
+    margin: -20px 250px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);;
+}
+#Promo:hover {
+    background: linear-gradient(91deg, #482566 0%, #161d52 99.51%);
+}
+.Propaganda {
+    display: flex;
+    align-items: center;
+    /* Alinha a imagem e o texto verticalmente */
+    max-width: 800px;
+    /* Largura máxima para a seção de propaganda */
+    width: 100%;
+    /* Garante que a seção se ajuste à largura disponível */
+}
+
+.Propaganda img {
+    width: 150px;
+    /* Ajuste o tamanho da imagem conforme necessário */
+    height: auto;
+    /* Mantém a proporção da imagem */
+    margin-right: 20px;
+    /* Espaço entre a imagem e o texto */
+}
+
+.Texto_Conteudo {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os textos verticalmente */
+    justify-content: center;
+    /* Centraliza os textos verticalmente dentro do container */
+}
+
+.Texto_Conteudo h3 {
+    font-family: var(--font-h3);
+    color: white;
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    font-size: 1.18em;
+    /* Tamanho da fonte do título */
+}
+
+.Texto_Conteudo p {
+    color: white;
+    font-family: var(--font-p);
+    margin-bottom: 20px;
+    /* Espaço abaixo do parágrafo */
+    font-size: 0.95em;
+    /* Tamanho da fonte do parágrafo */
+}
+
+.Texto_Conteudo a {
+    font-family: var(--font-a);
+    font-size: 1em;
+    /* Tamanho da fonte do link */
+    color: #007bff;
+    /* Cor do link */
+    text-decoration: none;
+    /* Remove o sublinhado do link */
+}
+
+.Texto_Conteudo a:hover {
+    text-decoration: underline;
+    /* Sublinha o link ao passar o mouse */
+}
+
+#TV {
+    display: flex;
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Alinha o conteúdo verticalmente */
+    padding: 100px 200px;
+    /* Ajuste o padding conforme necessário */
+    border-bottom: 8px solid var(--cor-border);
+}
+
+#TV article {
+    display: flex;
+    align-items: center;
+    /* Alinha a imagem e o texto verticalmente */
+    max-width: 1000px;
+    /* Largura máxima para o conteúdo */
+    width: 100%;
+    /* Garante que a seção se ajuste à largura disponível */
+    padding: 20px;
+    border-radius: 8px;
+    /* Borda arredondada para o artigo */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para o artigo */
+}
+
+#TV img {
+    width: auto;
+    /* Ajuste o tamanho da imagem conforme necessário */
+    height: 400px;
+    /* Mantém a proporção da imagem */
+    margin-right: 20px;
+    /* Espaço entre a imagem e o texto */
+    padding-left: 100px;
+    border-radius: 10px;
+}
+
+.Texto_Conteudos {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os textos verticalmente */
+    justify-content: center;
+    /* Centraliza os textos verticalmente dentro do container */
+}
+
+.Texto_Conteudos h1 {
+    font-family: var(--font-h1);
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    font-size: 3em;
+    /* Tamanho da fonte do título */
+    color: white;
+}
+
+.Texto_Conteudos p {
+    font-family: var(--font-p);
+    max-width: 400px;
+    font-size: 1.5em;
+    /* Tamanho da fonte do parágrafo */
+    line-height: 1.5;
+    /* Espaço entre linhas do parágrafo */
+    color: white;
+}
+
+#Onde-Assistir {
+    display: flex;
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Alinha o conteúdo verticalmente */
+    padding: 100px 200px;
+    /* Ajuste o padding conforme necessário */
+    border-bottom: 8px solid var(--cor-border);
+}
+
+#Onde-Assistir article {
+    display: flex;
+    align-items: center;
+    /* Alinha a imagem e o texto verticalmente */
+    max-width: 1000px;
+    /* Largura máxima para o conteúdo */
+    width: 100%;
+    /* Garante que a seção se ajuste à largura disponível */
+    padding: 20px;
+    border-radius: 8px;
+    /* Borda arredondada para o artigo */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para o artigo */
+}
+
+#Onde-Assistir img {
+    width: auto;
+    /* Ajuste o tamanho da imagem conforme necessário */
+    height: 400px;
+    /* Mantém a proporção da imagem */
+    margin-right: 40px;
+    /* Espaço entre a imagem e o texto */
+   border-radius: 10px;
+}
+
+.Texto_Conteudo {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os textos verticalmente */
+    justify-content: center;
+    /* Centraliza os textos verticalmente dentro do container */
+}
+
+.Texto_Conteudos h1 {
+    font-family: var(--font-h1);
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    font-size: 3em;
+    /* Tamanho da fonte do título */
+    color: white;
+}
+
+.Texto_Conteudos p {
+    font-family: var(--font-p);
+    max-width: 400px;
+    font-size: 1.5em;
+    /* Tamanho da fonte do parágrafo */
+    line-height: 1.5;
+    /* Espaço entre linhas do parágrafo */
+    color: white;
+}
+
+#Crianças {
+    display: flex;
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Alinha o conteúdo verticalmente */
+    padding: 100px 200px;
+    /* Ajuste o padding conforme necessário */
+    border-bottom: 8px solid var(--cor-border);
+}
+
+#Crianças article {
+    display: flex;
+    align-items: center;
+    /* Alinha a imagem e o texto verticalmente */
+    max-width: 1000px;
+    /* Largura máxima para o conteúdo */
+    width: 100%;
+    /* Garante que a seção se ajuste à largura disponível */
+    padding: 20px;
+}
+
+#Crianças .Texto_Conteudos {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os textos verticalmente */
+    justify-content: center;
+    /* Centraliza os textos verticalmente dentro do container */
+    margin-right: 60px;
+    /* Espaço entre o texto e a imagem */
+}
+
+#Crianças img {
+    width: auto;
+    /* Ajuste o tamanho da imagem conforme necessário */
+    height: 400px;
+    /* Mantém a proporção da imagem */
+    margin-right: 20px;
+    /* Espaço entre a imagem e o texto */
+    padding-left: 100px;
+    border-radius: 10px;
+}
+
+#Crianças h1 {
+    font-family: var(--font-h1);
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    font-size: 3em;
+    /* Tamanho da fonte do título */
+    color: white;
+}
+
+#Crianças p {
+    font-family: var(--font-p);
+    max-width: 400px;
+    font-size: 1.5em;
+    /* Tamanho da fonte do parágrafo */
+    line-height: 1.5;
+    /* Espaço entre linhas do parágrafo */
+    color: white;
+}
+
+#Baixar {
+    display: flex;
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Alinha o conteúdo verticalmente */
+    padding: 100px 200px;
+    /* Ajuste o padding conforme necessário */
+    border-bottom: 8px solid var(--cor-border);
+}
+
+#Baixar article {
+    display: flex;
+    align-items: center;
+    /* Alinha a imagem e o texto verticalmente */
+    max-width: 1000px;
+    /* Largura máxima para o conteúdo */
+    width: 100%;
+    /* Garante que a seção se ajuste à largura disponível */
+    padding: 20px;
+}
+
+#Baixar img {
+    width: auto;
+    /* Ajuste o tamanho da imagem conforme necessário */
+    height: 300px;
+    /* Mantém a proporção da imagem */
+    margin-right: 40px;
+    /* Espaço entre a imagem e o texto */
+   border-radius: 10px;
+}
+
+#Baixar .Texto_Conteudos {
+    display: flex;
+    flex-direction: column;
+    /* Alinha os textos verticalmente */
+    justify-content: center;
+    /* Centraliza os textos verticalmente dentro do container */
+}
+
+#Baixar h1 {
+    font-family: var(--font-h1);
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    font-size: 3em;
+    /* Tamanho da fonte do título */
+    color: white;
+}
+
+#Baixar p {
+    font-family: var(--font-p);
+    max-width: 400px;
+    font-size: 1.5em;
+    /* Tamanho da fonte do parágrafo */
+    line-height: 1.5;
+    /* Espaço entre linhas do parágrafo */
+    color: white;
+}
+
+#Dúvidas {
+    padding: 40px 20px;
+    background-color: var(--cor-pag);
+    text-align: center;
+    /* Centraliza o título e os botões */
+}
+
+#Dúvidas h1 {
+    font-family: var(--font-h1);
+    margin-bottom: 30px;
+    font-size: 3em;
+    color: white;
+}
+
+#Dúvidas p {
+    font-family: var(--font-p);
+    color: white;
+    font-size: 1.2em;
+}
+
+#Dúvidas article {
+    margin: 10px 0;
+    /* Espaçamento entre os artigos */
+    position: relative;
+    /* Para posicionar o conteúdo de forma absoluta */
+}
+
+.faq-button {
+    background-color: var(--cor-duvidas);
+    /* Cor de fundo dos botões */
+    color: #fff;
+    /* Cor do texto dos botões */
+    border: none;
+    padding: 5px 20px;
+    /* Espaçamento interno dos botões */
+    font-size: 1.2em;
+    /* Tamanho da fonte dos botões */
+    font-family: var(--font-h3);
+    cursor: pointer;
+    /* Muda o cursor para indicar que é clicável */
+    transition: background-color 0.3s, color 0.3s;
+    /* Efeitos de transição */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    margin: 2px auto;
+    /* Centraliza os botões horizontalmente */
+    max-width: 80%;
+    /* Limita a largura máxima dos botões */
+    width: 75%;
+    height: 80px;
+}
+
+.faq-button:hover {
+    background-color: var(--cor-duvidas-hover);
+    /* Cor de fundo ao passar o mouse */
+}
+
+.plus-sign {
+    font-size: 20px;
+}
+
+.faq-content {
+    text-align: left;
+    line-height: 26px;
+    max-height: 0;
+    /* Inicialmente oculto */
+    overflow: hidden;
+    /* Oculta o excesso */
+    background-color: var(--cor-duvidas);
+    border-radius: 4px;
+    margin-top: 0;
+    /* Alinha o conteúdo diretamente abaixo do botão */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 75%;
+    padding: 0 10px;
+    /* Ajuste do padding */
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    /* Animação suave */
+}
+
+.faq-content p {
+    padding-bottom: 40px;
+}
+
+.faq-content.open {
+    max-height: 70%;
+    /* Ajuste conforme necessário */
+    max-width: 75%;
+    padding: 20px;
+    /* Espaçamento interno quando aberto */
+}
+
+.Difer {
+    padding-top: 40px;
+}
+
+.Facilitador-2 {
+    display: flex;
+    /* Alinha o input e o botão horizontalmente */
+    align-items: center;
+    /* Alinha o input e o botão verticalmente */
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    /* Espaço entre o input e o botão */
+    margin-top: 20px;
+    /* Espaço acima do contêiner, ajuste conforme necessário */
+}
+
+.Facilitador-2 input {
+    font-family: var(--font-p);
+    padding: 15px;
+    /* Ajuste o padding conforme necessário */
+    border: 1px solid #ccc;
+    /* Borda do input */
+    border-radius: 4px;
+    /* Borda arredondada do input */
+    width: 400px;
+    /* Largura do input */
+    background-color: #0F0F0F;
+    /* Cor de fundo do input */
+    color: white;
+}
+
+.Facilitador-2 button {
+    font-family: var(--font-h3);
+    font-weight: bolder;
+    padding: 15px 60px;
+    /* Ajuste o padding do botão conforme necessário */
+    border: none;
+    /* Remove a borda padrão do botão */
+    border-radius: 4px;
+    /* Borda arredondada do botão */
+    background-color: var(--cor-botão);
+    /* Cor de fundo do botão */
+    color: white;
+    /* Cor do texto do botão */
+    cursor: pointer;
+    /* Cursor de ponteiro ao passar sobre o botão */
+    font-size: 16px;
+    /* Tamanho da fonte do botão */
+}
+
+.Facilitador-2 button:hover {
+    background-color: var(--cor-botão-hover);
+    /* Cor de fundo do botão ao passar o mouse */
+}
+
+footer {
+    background-color: var(--cor-pag);
+    /* Cor de fundo do footer */
+    padding: 100px 150px;
+    /* Espaçamento interno */
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite que o conteúdo quebre em múltiplas linhas se necessário */
+    justify-content: space-between;
+    /* Espaçamento entre os itens */
+    align-items: flex-start;
+    /* Alinha os itens ao topo */
+    border-top: 8px solid var(--cor-border);
+}
+
+footer h2 {
+    font-family: var(--font-h3);
+    flex: 1 1 100%;
+    /* Faz o título ocupar a largura total da linha */
+    margin-bottom: 20px;
+    /* Espaçamento abaixo do título */
+    font-size: 0.85em;
+    /* Tamanho da fonte do título */
+    color: gray;
+}
+footer h2 a {
+    color: gray;
+}
+footer .Lista {
+    flex: 1 1 200px;
+    /* Cada lista ocupará uma largura mínima de 200px */
+    margin: 10px;
+    /* Espaçamento ao redor de cada lista */
+}
+
+footer .Lista ul {
+    list-style: none;
+    /* Remove os marcadores da lista */
+    padding: 0;
+    /* Remove o padding padrão */
+}
+
+footer .Lista li {
+    margin-bottom: 20px;
+    /* Espaçamento entre os itens da lista */
+}
+
+footer .Lista a {
+    font-family: var(--font-a);
+    font-size: 0.8em;
+    text-decoration: none;
+    /* Remove o sublinhado dos links */
+    color: gray;
+    /* Cor do texto dos links */
+}
+
+footer .Lista a:hover {
+    text-decoration: underline;
+    /* Sublinha o link ao passar o mouse */
+}
+
+footer .Finalizar {
+    flex: 0 1 200px;
+    /* Faz a seção "Finalizar" ocupar uma largura mínima de 200px */
+    display: flex;
+    flex-direction: column;
+    /* Alinha os itens verticalmente */
+    align-items: left;
+    /* Alinha os itens no centro horizontalmente */
+    justify-content: center;
+    /* Alinha os itens no centro verticalmente */
+}
+
+footer .Finalizar select {
+    font-family: var(--font-p);
+    font-size: 1em;
+    width: 160px;
+    height: 30px;
+    text-align: center;
+    border-radius: 5px;
+    color: black;
+}
+
+footer .Finalizar p {
+    font-family: var(--font-p);
+    padding-top: 20px;
+    margin: 0;
+    /* Remove a margem padrão do parágrafo */
+    font-size: 0.8em;
+    /* Tamanho da fonte do texto */
+    color: gray;
+}
+/* --- 1. Até 1200px: Reduzir margens e paddings --- */
+@media (max-width: 1200px) {
+  header {
+    padding: 30px 60px;
+  }
+
+  #Promo {
+    margin: 20px 100px;
+  }
+
+  #TV,
+  #Onde-Assistir,
+  #Crianças,
+  #Baixar {
+    padding: 80px 100px;
+  }
+
+  footer {
+    padding: 80px 100px;
+  }
+}
+
+/* --- 2. Até 900px: Empilhar elementos horizontalmente e reduzir fontes --- */
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .Naveg {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .Naveg select,
+  .Naveg button {
+    margin: 10px 0;
+  }
+
+  #Principal h1 {
+    font-size: 1.8em;
+  }
+
+  #Principal h3 {
+    font-size: 1em;
+  }
+
+  .Facilitador {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .Facilitador input,
+  .Facilitador button {
+    width: 100%;
+  }
+
+  #Promo {
+    flex-direction: column;
+    padding: 20px;
+    margin: 20px 40px;
+    text-align: center;
+  }
+
+  .Propaganda {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .Propaganda img {
+    margin: 0 0 10px 0;
+  }
+
+  #TV article,
+  #Onde-Assistir article,
+  #Crianças article,
+  #Baixar article {
+    flex-direction: column;
+    padding: 20px 0;
+  }
+
+  #TV img,
+  #Onde-Assistir img,
+  #Crianças img,
+  #Baixar img {
+    padding: 0;
+    margin: 20px 0 0 0;
+    height: auto;
+    width: 90%;
+  }
+
+  .Texto_Conteudos {
+    align-items: center;
+    text-align: center;
+  }
+
+  .Texto_Conteudos h1 {
+    font-size: 2em;
+  }
+
+  .Texto_Conteudos p {
+    font-size: 1.2em;
+  }
+
+  footer {
+    padding: 60px 40px;
+  }
+
+  .faq-button {
+    font-size: 1em;
+    height: auto;
+    padding: 10px 15px;
+  }
+
+  .faq-content {
+    font-size: 0.95em;
+  }
+}
+
+/* --- 3. Até 600px: Layout mobile-friendly --- */
+@media (max-width: 600px) {
+  #Principal {
+    padding: 40px 10px;
+  }
+
+  .Textos_Principais h1 {
+    font-size: 1.4em;
+  }
+
+  .Textos_Principais h3 {
+    font-size: 0.95em;
+  }
+
+  .Textos_Principais p {
+    font-size: 0.9em;
+  }
+
+  .Facilitador input {
+    width: 90%;
+    font-size: 1em;
+  }
+
+  .Facilitador button {
+    width: 90%;
+    font-size: 1em;
+  }
+
+  #Promo {
+    margin: 10px;
+  }
+
+  .Texto_Conteudo h3 {
+    font-size: 1em;
+  }
+
+  .Texto_Conteudo p {
+    font-size: 0.85em;
+  }
+
+  #TV,
+  #Onde-Assistir,
+  #Crianças,
+  #Baixar {
+    padding: 50px 20px;
+  }
+
+  .Texto_Conteudos h1 {
+    font-size: 1.5em;
+  }
+
+  .Texto_Conteudos p {
+    font-size: 1em;
+  }
+
+  #Dúvidas h1 {
+    font-size: 2em;
+  }
+
+  .faq-button {
+    width: 95%;
+  }
+
+  .faq-content {
+    max-width: 95%;
+  }
+
+  .Facilitador-2 {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .Facilitador-2 input,
+  .Facilitador-2 button {
+    width: 90%;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 20px;
+  }
+
+  footer .Lista {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  footer .Finalizar {
+    align-items: flex-start;
+  }
+}

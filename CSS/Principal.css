@@ -1,0 +1,925 @@
+@font-face {
+    font-family: 'Sora-Bold';
+    src: url(../Fontes/Sora-Bold.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Light';
+    src: url(../Fontes/Sora-Light.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Medium';
+    src: url(../Fontes/Sora-Medium.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Regular';
+    src: url(../Fontes/Sora-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-SemiBold';
+    src: url(../Fontes/Sora-SemiBold.ttf);
+}
+@font-face {
+    font-family: 'Sans-Regular';
+    src: url(../Fontes/NunitoSans_7pt-Regular.ttf);
+}
+:root {
+   --cor-pag: #141414;
+   --cor-nav: #00000094;
+   --cor-nav-letra: #e1dcdc;
+   --font-h1: 'Sora-Bold';
+    --font-p: 'Sora-Regular';
+    --font-h3: 'Sora-SemiBold';
+    --font-a: 'Sora-Light';
+    --font-nav: 'Sans-Regular';
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    scroll-behavior: smooth;
+    background-color: var(--cor-pag);
+}
+header {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    padding: 0px 60px;
+    justify-content: space-between;
+    width: 100%;
+    height: 70px;
+    z-index: 1050;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+header.scrolled {
+    background-color: rgba(0, 0, 0, 0.9); /* fundo preto com leve transparência */
+}
+nav {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    padding-left: 50px;
+}
+nav a{
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.753);
+    font-size : 1em;
+    font-family: var(--font-nav);
+}
+nav a:hover{
+    color: #b0a0a0;
+}
+nav a.active {
+    pointer-events: none; /* Desativa o clique no item ativo */
+    color: white; /* Exemplo de mudança de cor para o item ativo */
+}
+
+.Icones {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.Icones img {
+    transition: transform 0.3s ease, left 0.3s ease; /* Adiciona transição para o movimento da lupa */
+    position: relative;
+    margin-left: 20px;
+    z-index: 1;
+}
+
+.search-input {
+    width: 0;
+    padding: 5px;
+    padding-left: 38px; /* Espaço para a lupa quando o input for expandido */
+    border: 1px solid #ccc;
+    background-color: var(--cor-pag);
+    opacity: 0;
+    transition: width 0.4s ease, opacity 0.3s ease;
+    height: 32px; /* Altura do input */
+    margin-left: -35px; /* Para que o input e a lupa se sobreponham inicialmente */
+}
+.search-icon img {
+    height: 22px;
+}
+.search-input.show {
+    width: 250px; /* Largura desejada para o input */
+    opacity: 1;
+}
+
+.Icones .search-icon.active img {
+    left:-45px; /* Move o ícone da lupa para dentro do input */
+    transform: translateY(-50%);
+    position: absolute;
+    top: 50%;
+}
+/* Estilos para a notificação */
+.notification-icon {
+    position: relative;
+    cursor: pointer;
+}
+.notification-icon img {
+    height: 22px;
+}
+.notification-popup {
+    display: none;
+    position: absolute;
+    top: 105%;
+    right: 0;
+    background-color: var(--cor-nav);
+    border: 1px solid #cccccc47;
+    width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.notification-icon:hover .notification-popup,
+.notification-icon:focus .notification-popup {
+    display: block;
+}
+
+.notification {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #cccccc47;
+}
+
+.notification:last-child {
+    border-bottom: none;
+}
+
+.notification-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.notification-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 4px;
+}
+
+.notification-text h5 {
+    margin: 0;
+    font-size: 1.1em;
+    max-width: 200px;
+    color: var(--cor-nav-letra);
+}
+
+.notification-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+.notification:hover{
+    background-color: #050505;
+    color: #eee;
+}
+.profile-container {
+    position: relative;
+}
+
+.profile-icon-link {
+    display: flex;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+}
+
+.profile-icon {
+    height: 28px;
+    border-radius: 20%;
+    object-fit: cover;
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: 105%;
+    left: -120px;
+    background-color: var(--cor-nav);
+    border: 1px solid #0e0d0dc7;
+    width: 200px;
+    z-index: 10;
+}
+
+.profile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-menu ul li {
+    display: flex;
+    align-items: left;
+    padding: 10px 10px 10px 0;
+}
+.profile-menu ul li a {
+    color: var(--cor-nav-letra);
+    text-decoration: none;
+}
+.profile-menu ul li a:hover {
+    text-decoration: underline;
+}
+.profile-menu ul li img {
+    margin-right: 10px; 
+}
+.profile-menu ul li:nth-child(1) img, .profile-menu ul li:nth-child(2) img  {
+  height: 35px;
+  border-radius: 20%;
+  object-fit: cover;
+}
+.profile-menu ul li:nth-child(3) img, .profile-menu ul li:nth-child(4) img,.profile-menu ul li:nth-child(5) img,.profile-menu ul li:nth-child(6) img   {
+  height: 22px;
+}
+.separator {
+    border-bottom: 1px solid #cccccc47;
+    margin: 10px 0;
+}
+
+.logout {
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+.logout a {
+    text-decoration: none;
+    color: #e1dcdc;
+}
+.logout a:hover {
+    text-decoration: underline;
+}
+.profile-icon-link:hover + .profile-menu,
+.profile-menu:hover {
+    display: block;
+}
+
+.profile-icon-link:hover .triangle {
+    transform: rotate(180deg);
+}
+/* Seção com vídeo de fundo */
+#Iframe_video_Textos {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Ocupa a altura total da viewport */
+    overflow: hidden;
+}
+
+/* Vídeo de fundo */
+#Iframe_video_Textos video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Coloca o vídeo atrás do conteúdo */
+}
+
+/* Conteúdo sobre o vídeo */
+#Iframe_video_Textos .content {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 0px 40px 40px;
+    height: 100%;
+    z-index: 1; /* Garante que o conteúdo fique sobre o vídeo */
+    color: white; /* Cor do texto para se destacar no vídeo */
+}
+
+/* Conteúdo à esquerda */
+#Iframe_video_Textos .left-content {
+    padding-top: 200px;
+    max-width: 50%; /* Limita a largura do conteúdo à esquerda */
+}
+
+#Iframe_video_Textos .left-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+#Iframe_video_Textos .left-content p {
+    max-width: 425px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Botão "Assistir" */
+#Iframe_video_Textos .btn-play {
+    text-align: center;
+    margin-right: 10px;
+    padding: 9px 20px;
+    background-color: white;
+    border: none;
+    color: black;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+#Iframe_video_Textos .btn-play:hover {
+    background-color: #e6e6e6;
+}
+
+/* Botão "Mais Informações" com fundo prata transparente */
+#Iframe_video_Textos .btn-info {
+    text-align: center;
+    margin-right: 10px;
+    padding: 9px 20px;
+    background-color: rgba(180, 180, 180, 0.25); /* prata transparente */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+#Iframe_video_Textos .btn-info:hover {
+    background-color: rgba(200, 200, 200, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Ícones dos botões */
+#Iframe_video_Textos .left-content button img {
+    height: 20px;
+    padding-right: 5px;
+    padding-top: 2px;
+}
+/* Conteúdo à direita */
+#Iframe_video_Textos .right-content {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin-top: 350px;
+}
+
+#Iframe_video_Textos .right-content img {
+    max-width: 200px;
+}
+/* BOTÃO CIRCULAR */
+#volume-replay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.548);
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 0.3s;
+    height: 34px;
+    width: 34px;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#volume-replay-btn img {
+    width: 23px; /* ajuste conforme necessário */
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* RETÂNGULO FAIXA ETÁRIA */
+.right-content img[alt="Faixa Etária"] {
+    border: 0px solid rgba(255, 255, 255, 0.692);
+    border-left-width: 4px;
+    padding: 0px 60px 0px 15px;
+    background-color: rgba(56, 56, 56, 0.342);
+    box-sizing: border-box;
+    height: 30px;
+    width: auto;
+}
+
+#Iframe_video_Textos a {
+    bottom: 20px;
+    right: 20px;
+}
+
+
+#novidades-netflix {
+    padding: 20px 0px 20px 50px;
+    background-color: #141414;
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+#novidades-netflix h2 {
+    margin-bottom: 20px;
+}
+.slide-show-wrapper {
+    overflow: hidden;
+  position: relative;
+  z-index: 0;
+}
+
+.slide-show-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Ajuste a largura do contêiner de slides para garantir que todos os cards fiquem na mesma linha */
+.slide-show {
+    display: flex;
+    overflow-x: auto; /* Adiciona rolagem horizontal */
+    overflow-y: visible;
+    scroll-behavior: smooth; /* Suaviza a rolagem */
+    width: 100%; /* Ocupa toda a largura disponível */
+    position: relative;
+}
+
+.card-container {
+  position: relative;
+  flex: 0 0 240px;
+  flex-shrink: 0;
+  height: 140px;
+  margin: 4px;
+  z-index: 1;
+  cursor: pointer;
+  transform: transform 0.3s ease;
+  overflow: visible;
+}
+.card-container:hover {
+  z-index: 1000;
+  transform: scale(1.05);
+  transform-origin: center bottom;
+}
+
+/* Imagem e vídeo ocupando o topo */
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  z-index: 2;
+}
+
+.poster-img,
+.trailer-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+
+}
+
+.trailer-video {
+  opacity: 0;
+  z-index: 2;
+}
+
+.card-container:hover .trailer-video {
+  opacity: 1;
+}
+
+.card-container:hover .poster-img {
+  opacity: 0;
+}
+
+/* Informações que aparecem abaixo do vídeo */
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 7.6px;
+  background: #181818;
+  color: white;
+  opacity: 0;
+  transform: none;
+  z-index: 3;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  flex-direction: column;   
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.card-container:hover .card-info {
+  opacity: 0;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Ícones */
+.card-info .icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.card-info .icons img {
+  border-radius: 50%;
+  padding: 8px;
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease, border-color 0,3s ease;
+}
+
+.card-info .icons img.play-icon {
+    background-color: white;
+  filter: none; /* já é preto */
+}
+/* Ícones 2, 3 e 4 com fundo escuro */
+.card-info .icons img:not(.play-icon) {
+  background-color: #1818187c; /* ou qualquer outra cor desejada */
+  border: 1px solid rgb(185, 184, 184);
+  filter: invert(0);
+}
+/* Efeito hover apenas para ícones 2, 3 e 4 */
+.card-info .icons img:not(.play-icon):hover {
+  filter: none;
+  border-color: white;
+}
+
+/* Detalhes */
+.card-info .details {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  font-size: 0.8em;
+  gap: 8px;
+  color: #b3b3b3;
+}
+
+.card-info .details img {
+  height: 20px;
+  object-fit: cover;
+}
+.hd-tag {
+  padding: 0px 6px;
+  border: 1px solid #b3b3b3;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.1);
+  font-weight: bold;
+  font-size: 0.57em;
+  color: #fff;
+}
+.card-info .genres {
+  font-size: 0.7em;
+  color: white;
+}
+.genres .dot {
+  color: #b3b3b3;
+  font-size: 1.2em;
+  margin: 0 2px;
+}
+.slide-show::-webkit-scrollbar {
+    display: none;
+}
+
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 145px;
+    width: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borda sempre visível */
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo transparente */
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    transition: background-color 0.3s;
+}
+
+.slide-arrow .arrow-symbol {
+    font-size: 7.2em;
+    color: white;
+    opacity: 0; /* Oculta inicialmente */
+    transition: opacity 0.3s;
+}
+
+.slide-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.5); /* Aparece o fundo no hover */
+}
+
+.slide-arrow:hover .arrow-symbol {
+    opacity: 1; /* Mostra a seta */
+}
+
+.slide-arrow.left {
+    left: 0;
+}
+
+.slide-arrow.right {
+    right: 0;
+}
+
+.slide-arrow.hidden {
+    display: none;
+}
+.card-float {
+  position: absolute;
+  width: 220px;
+  height: 230px;
+  background-color: #2c2c2c;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  pointer-events: none;
+  transform: scale(1.5);
+  transform-origin: center bottom;
+  transition: opacity 0.2s ease;
+}
+
+.card-float .card-info {
+  pointer-events: none;
+  opacity: 1;
+}   
+
+/* Estilo para a seção Top 10 */
+/* Estilos gerais para a seção Top_ten */
+/* Container geral dos cards e numeração */
+#Top_ten {
+    padding: 20px 0px 20px 50px;
+    background-color: var(--cor-pag); /* Ajuste conforme o design do seu site */
+}
+#Top_ten h2 {
+    color: white;
+}
+.Slide-Top {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+.card-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+/* Ajuste a largura do contêiner de slides para garantir que todos os cards fiquem na mesma linha */
+.Slide-Top-ten {
+    display: flex;
+    gap: 10px; /* Espaçamento entre os cards */
+    overflow-x: auto; /* Adiciona rolagem horizontal */
+    scroll-behavior: smooth; /* Suaviza a rolagem */
+    width: 100%; /* Ocupa toda a largura disponível */
+}
+
+/* Container geral dos cards */
+.cards-conteiner {
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, height 0.3s ease-in-out;
+    background-color: #2c2c2c;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px; /* Espaçamento externo */
+    display: flex;
+    flex-direction: column;
+    height: 175px; /* Altura inicial do card */
+    width: 120px;
+    position: relative;
+    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1;
+}
+
+.cards-imagem {
+    width: 100%;
+    height: 150px; /* Altura inicial da imagem */
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cards-information {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: left;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.cards-information .icones {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    width: 100%;
+    gap: 10px;
+}
+
+.cards-information .icones img {
+    width: auto;
+    height: 20px;
+    background-color: black;
+    border-radius: 50%;
+    padding: 10px; /* Aumenta o tamanho do círculo ao redor da imagem */
+    box-sizing: content-box; /* Mantém o tamanho da imagem ao adicionar padding */
+}
+
+.cards-information .detalhes {
+    display: flex;
+    align-items: center;
+    padding-left: 5px;
+    gap: 20px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+.cards-information .detalhes img {
+    height: 25px;
+}
+.cards-information .genero {
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+.cards-conteiner:hover {
+    transform: scale(1.2);
+    height: 250px;
+    width: 300px;
+    z-index: 1000;
+}
+
+.cards-conteiner:hover .cards-information {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cards-conteiner:hover .cards-imagem img,
+.cards-conteiner:hover .cards-imagem video {
+    transform: scale(1.1);
+}
+
+.Slide-Top-ten::-webkit-scrollbar {
+    display: none;
+}
+
+.Slide-Seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.Slide-Seta.Esquerda {
+    left: 0;
+}
+
+.Slide-Seta.Direita {
+    right: 0;
+}
+
+.Slide-Seta.hidden {
+    display: none;
+}
+
+/* Estilo para a numeração */
+.card-ranking {
+    font-size: 15em;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.05); /* Número bem suave no fundo */
+    margin-right: 0px; /* Espaçamento entre a numeração e o card */
+    display: flex;
+    -webkit-text-stroke: 2px black;;
+    align-items: center;
+    border-radius: 5px;
+    text-align: center;
+    margin-right: -52px;
+}
+footer {
+    background-color: var(--cor-pag); /* Cor de fundo do footer */
+    padding: 100px 150px; /* Espaçamento interno */
+    display: flex;
+    flex-wrap: wrap; /* Permite que o conteúdo quebre em múltiplas linhas se necessário */
+    justify-content: space-between; /* Espaçamento entre os itens */
+    align-items: flex-start; /* Alinha os itens ao topo */
+    border-top: 8px solid var(--cor-border);
+    position: relative; /* Necessário para a ordem de empilhamento dos ícones */
+}
+
+
+footer .social-icons {
+    display: flex;
+    gap: 15px; /* Espaçamento entre os ícones */
+    margin-bottom: 20px; /* Espaçamento abaixo dos ícones sociais */
+    position: absolute; /* Posiciona os ícones de forma absoluta dentro do footer */
+    top: 65px; /* Ajuste a posição vertical dos ícones conforme necessário */
+    left:160px; /* Ajuste a posição horizontal dos ícones conforme necessário */
+    z-index: 10; /* Garante que os ícones estejam acima dos outros elementos */
+}
+
+footer .social-icons a {
+    display: inline-block;
+}
+
+footer .social-icons img {
+    width: 30px; /* Ajuste o tamanho dos ícones conforme necessário */
+    height: 30px;
+    object-fit: contain; /* Mantém a proporção da imagem */
+}
+
+footer a {
+    font-family: var(--font-h3);
+    margin-bottom: 20px; /* Espaçamento abaixo do título */
+    font-size: 0.85em; /* Tamanho da fonte do título */
+    color: white;
+}
+
+footer .Lista {
+    flex: 1 1 200px; /* Cada lista ocupará uma largura mínima de 200px */
+    margin: 10px; /* Espaçamento ao redor de cada lista */
+}
+
+footer .Lista ul {
+    list-style: none; /* Remove os marcadores da lista */
+    padding: 0; /* Remove o padding padrão */
+}
+
+footer .Lista li {
+    margin-bottom: 20px; /* Espaçamento entre os itens da lista */
+}
+
+footer .Lista a {
+    font-family: var(--font-a);
+    font-size: 0.8em;
+    text-decoration: none; /* Remove o sublinhado dos links */
+    color: white; /* Cor do texto dos links */
+}
+
+footer .Lista a:hover {
+    text-decoration: underline; /* Sublinha o link ao passar o mouse */
+}
+
+footer .Finalizar {
+    flex: 0 1 200px; /* Faz a seção "Finalizar" ocupar uma largura mínima de 200px */
+    display: flex;
+    flex-direction: column; /* Alinha os itens verticalmente */
+    align-items: left; /* Alinha os itens no centro horizontalmente */
+    justify-content: center; /* Alinha os itens no centro verticalmente */
+}
+
+footer .Finalizar button {
+    font-family: var(--font-p);
+    font-size: 1em;
+    width: 160px;
+    height: 30px;
+    text-align: center;
+    border-radius: 5px;
+    color: black;
+}
+
+footer .Finalizar p {
+    font-family: var(--font-p);
+    padding-top: 20px;
+    margin: 0; /* Remove a margem padrão do parágrafo */
+    font-size: 0.8em; /* Tamanho da fonte do texto */
+    color: white;
+}

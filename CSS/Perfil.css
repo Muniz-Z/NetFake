@@ -1,0 +1,200 @@
+@font-face {
+    font-family: 'Sora-Bold';
+    src: url(../Fontes/Sora-Bold.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Light';
+    src: url(../Fontes/Sora-Light.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Medium';
+    src: url(../Fontes/Sora-Medium.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Regular';
+    src: url(../Fontes/Sora-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-SemiBold';
+    src: url(../Fontes/Sora-SemiBold.ttf);
+}
+:root {
+    --cor-pag: #000000;
+    --font-h1: 'Sora-Bold';
+    --font-p: 'Sora-Regular';
+    --font-h3: 'Sora-SemiBold';
+    --font-a: 'Sora-Light';
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    scroll-behavior: smooth;
+    background-color: var(--cor-pag);
+    font-family: Arial, sans-serif; /* Escolha uma fonte padrão */
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 150px 200px 50px;
+    min-height: 100vh;
+}
+
+#Perfis {
+    text-align: center;
+}
+
+#Perfis h1 {
+    margin-bottom: 50px;
+    font-size: 2em;
+    color: white;
+    font-family: var(--font-h3);
+}
+
+/* Container que organiza os cards e o texto */
+.Diferentes-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espaçamento entre os cards */
+    flex-wrap: wrap; /* Permite que os cards se movam para a linha seguinte em telas menores */
+    margin-bottom: 10px;
+}
+.Diferentes-container a {
+    text-decoration: none;
+    font-family: var(--font-p);
+}
+/* Wrapper para os cards e texto */
+.Diferentes-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Necessário para posicionar o texto em relação ao card */
+}
+
+/* Estilo dos links que envolvem os cards */
+a.Diferentes {
+    display: block;
+    width: 200px; /* Ajuste a largura do card conforme necessário */
+    height: 180px;
+    text-align: center;
+    text-decoration: none; /* Remove o sublinhado do link */
+    border: 2px solid transparent; /* Inicialmente, a borda é invisível */
+    border-radius: 8px; /* Adiciona bordas arredondadas */
+    transition: border-color 0.3s, box-shadow 0.3s; /* Transição suave para borda e sombra */
+}
+
+/* Estilo da imagem dentro do card */
+a.Diferentes img {
+    width: 100%; /* Faz com que a imagem ocupe toda a largura do card */
+    height: 176px; /* Ajuste a altura da imagem conforme necessário */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorção */
+    border-radius: 8px; /* Borda arredondada */
+    margin-bottom: 10px;
+}
+
+/* Estilo do texto fora do card */
+.Diferentes-text {
+    margin: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333; /* Cor do texto */
+    text-align: center;
+    transition: color 0.3s; /* Transição suave para a cor do texto */
+}
+/* Estilo quando o card ou o texto é hover ou focus */
+.Diferentes-wrapper:hover a.Diferentes,
+.Diferentes-wrapper:focus a.Diferentes,
+.Diferentes-wrapper:hover .Diferentes-text,
+.Diferentes-wrapper:focus .Diferentes-text {
+    border-color: white; /* Cor da borda quando o card é focado ou hovered */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adiciona uma sombra ao card */
+}
+
+.Diferentes-wrapper:hover .Diferentes-text,
+.Diferentes-wrapper:focus .Diferentes-text {
+    color: white; /* Cor do texto quando o card é focado ou hovered */
+}
+
+button {
+    background-color: transparent;
+    color: gray;
+    border: 1px solid gray;
+    width: 200px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 80px;
+}
+
+button:hover {
+    border: 1px solid white;
+    color: white;
+}
+@media (max-width: 1024px) {
+    main {
+        padding: 100px 50px 30px;
+    }
+
+    .Diferentes-container {
+        gap: 15px;
+    }
+
+    a.Diferentes {
+        width: 160px;
+        height: 150px;
+    }
+
+    a.Diferentes img {
+        height: 140px;
+    }
+
+    .Diferentes-text {
+        font-size: 16px;
+    }
+
+    button {
+        width: 180px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 80px 20px 20px;
+    }
+
+    #Perfis h1 {
+        font-size: 1.5em;
+    }
+
+    a.Diferentes {
+        width: 120px;
+        height: 120px;
+    }
+
+    a.Diferentes img {
+        height: 110px;
+    }
+
+    .Diferentes-text {
+        font-size: 14px;
+    }
+
+    button {
+        width: 140px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}

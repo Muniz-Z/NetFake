@@ -1,0 +1,390 @@
+@font-face {
+    font-family: 'Sora-Bold';
+    src: url(../Fontes/Sora-Bold.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Light';
+    src: url(../Fontes/Sora-Light.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Medium';
+    src: url(../Fontes/Sora-Medium.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-Regular';
+    src: url(../Fontes/Sora-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Sora-SemiBold';
+    src: url(../Fontes/Sora-SemiBold.ttf);
+}
+:root {
+    --cor-pag: #000000;
+    --cor-botão : #E50914;
+    --cor-botão-hover : #C11119;
+    --cor-botão-código : #2a353677;
+    --cor-preto-transparent : #000000b2;
+    --font-h1: 'Sora-Bold';
+    --font-p: 'Sora-Regular';
+    --font-h3: 'Sora-SemiBold';
+    --font-a: 'Sora-Light';
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    scroll-behavior: smooth;
+    background-color: var(--cor-pag);
+}
+header {
+    display: flex;
+    justify-content: flex-start; /* Alinha o conteúdo do header à esquerda */
+    height: 50px;
+    padding-top: 20px;
+    padding-left: 200px; /* Adiciona espaço à esquerda do header */
+}
+
+header img {
+    max-width: 100%; /* Garante que a imagem não exceda a largura do container */
+    height: auto; /* Mantém a proporção da imagem */
+}
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/Imagens/catalogo.webp'); /* Substitua 'sua-imagem.jpg' pelo caminho da sua imagem */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0; /* Ajuste a opacidade da imagem de fundo */
+    z-index: -1; /* Coloca o pseudo-elemento atrás do conteúdo */
+}
+#Login {
+    display: block;
+    align-items: center;
+    background-color: var(--cor-preto-transparent);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 400px;
+    margin-left: 35%;
+    margin-top: 50px;
+}
+#Login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/Imagens/catalogo.webp'); /* A mesma imagem para a seção */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: scroll; /* Para que a imagem role com o conteúdo */
+    opacity: 0.5; /* Ajuste a opacidade da imagem de fundo */
+    z-index: -1; /* Coloca o pseudo-elemento atrás do conteúdo */
+}
+
+#Login h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    text-align: left;
+    font-family: var(--font-h1);
+}
+
+#Login input[type="email"],
+#Login input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    background-color: var(--cor-botão-código);
+    border-radius: 4px;
+    height: 50px;
+    color: white;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: var(--cor-botão);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: var(--font-h3);
+}
+.primary-btn:hover {
+    background-color: var(--cor-botão-hover);
+}
+.secondary-btn {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: rgba(128, 128, 128, 0.4);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-family: var(--font-h3);
+}
+.secondary-btn:hover {
+    background-color: var(--cor-botão-hover);
+}
+
+#Login span,
+#Login a {
+    margin: 10px 4px;
+    color: white;       
+}
+#Login p {
+    margin: 10px 0;
+    text-align: left;
+    color: gray;
+}
+#Login a {
+    color: white;
+    text-decoration: none;
+}
+
+#Login a:hover {
+    text-decoration: underline;
+}
+
+
+/* Estilo para o contêiner do checkbox */
+.checkbox-container {
+    margin-top: 20px; /* Espaço entre o checkbox e o conteúdo acima */
+    display: flex;
+    align-items: center; /* Alinha verticalmente o checkbox e o texto */
+}
+
+/* Estilo do checkbox customizado */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+}
+
+/* Esconde o checkbox padrão */
+.custom-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Estilo do quadrado customizado */
+.custom-checkbox .checkmark {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.24);
+    border-radius: 4px;
+    border: 1px solid white;
+    margin-right: 10px; /* Espaço entre o quadrado e o texto */
+    vertical-align: middle;
+}
+
+/* Estilo do quadrado quando marcado */
+.custom-checkbox input[type="checkbox"]:checked + .checkmark {
+    background-color: white;
+}
+
+/* Estilo da "seta" ou checkmark dentro do quadrado */
+.custom-checkbox .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 8px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: none;
+}
+
+/* Mostra a "seta" quando o checkbox é marcado */
+.custom-checkbox input[type="checkbox"]:checked + .checkmark::after {
+    display: block;
+}
+
+/* Estilo do texto ao lado do checkbox */
+.custom-checkbox span {
+    margin-left: 8px; /* Espaço entre o checkbox e o texto */
+}
+.Difer {
+    padding-top: 10px;
+text-align: left;
+}
+.Difer p {
+    display: inline; /* Garante que o parágrafo e o link fiquem na mesma linha */
+    margin: 0; /* Remove margens adicionais */
+}
+
+.Difer a {
+    display: inline; /* Garante que o link fique na mesma linha */
+    color: #e50914; /* Cor do link */
+    text-decoration: none; /* Remove sublinhado */
+}
+footer {
+    background-color: var(--cor-pag); /* Cor de fundo do footer */
+    padding: 200px 150px 80px; /* Espaçamento interno */
+    display: flex;
+    flex-wrap: wrap; /* Permite que o conteúdo quebre em múltiplas linhas se necessário */
+    justify-content: space-between; /* Espaçamento entre os itens */
+    align-items: flex-start; /* Alinha os itens ao topo */
+    border-top: 8px solid var(--cor-border);
+}
+
+footer h2 {
+    font-family: var(--font-h3);
+    flex: 1 1 100%; /* Faz o título ocupar a largura total da linha */
+    margin-bottom: 20px; /* Espaçamento abaixo do título */
+    font-size: 0.85em; /* Tamanho da fonte do título */
+    color: gray;
+}
+footer h2 a {
+    color: gray;
+}
+footer .Lista {
+    flex: 1 1 200px; /* Cada lista ocupará uma largura mínima de 200px */
+    margin: 10px; /* Espaçamento ao redor de cada lista */
+}
+
+footer .Lista ul {
+    list-style: none; /* Remove os marcadores da lista */
+    padding: 0; /* Remove o padding padrão */
+}
+
+footer .Lista li {
+    margin-bottom: 20px; /* Espaçamento entre os itens da lista */
+}
+
+footer .Lista a {
+    font-family: var(--font-a);
+    font-size: 0.8em;
+    text-decoration: none; /* Remove o sublinhado dos links */
+    color: gray; /* Cor do texto dos links */
+}
+
+footer .Lista a:hover {
+    text-decoration: underline; /* Sublinha o link ao passar o mouse */
+}
+
+footer .Finalizar {
+    flex: 0 1 200px; /* Faz a seção "Finalizar" ocupar uma largura mínima de 200px */
+    display: flex;
+    flex-direction: column; /* Alinha os itens verticalmente */
+    align-items: left; /* Alinha os itens no centro horizontalmente */
+    justify-content: center; /* Alinha os itens no centro verticalmente */
+}
+
+footer .Finalizar select {
+    font-family: var(--font-p);
+    font-size: 1em;
+    width: 160px;
+    height: 30px;
+    text-align: center;
+    border-radius: 5px;
+    color: black;
+}
+/* ============================= */
+/*        MEDIA QUERIES         */
+/* ============================= */
+
+/* Telas até 1024px (tablets) */
+@media (max-width: 1024px) {
+    header {
+        padding-left: 50px;
+    }
+
+    #Login {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    footer {
+        padding: 100px 50px 60px;
+    }
+}
+
+/* Telas até 768px (celulares) */
+@media (max-width: 768px) {
+    #Login {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    #Login h2 {
+        font-size: 1.5em;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        font-size: 0.9em;
+        padding: 12px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 80px 30px;
+    }
+
+    footer .Lista,
+    footer .Finalizar {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    footer h2 {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+}
+
+/* Telas até 480px (celulares menores) */
+@media (max-width: 480px) {
+    #Login {
+        width: 95%;
+    }
+
+    #Login h2 {
+        font-size: 1.3em;
+    }
+
+    .checkbox-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .Difer {
+        font-size: 0.9em;
+    }
+
+    footer .Lista li {
+        margin-bottom: 15px;
+    }
+}
